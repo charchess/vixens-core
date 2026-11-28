@@ -1,7 +1,8 @@
 ---
-# CoreDNS a besoin d'envoyer des requêtes DNS upstream (forwarder)
-# 169.254.116.108:53 (link-local node DNS) est classifié "world" par Cilium
-# enableDefaultDeny: true = default-deny actif (ingress + egress)
+# CoreDNS forwards external names only to the canonical TrueNAS AdGuard
+# resolver and the UDM sequential fallback.  Cilium classifies both RFC1918
+# targets as internal, so the legacy world/link-local entity lane cannot
+# authorize this traffic.
 apiVersion: cilium.io/v2
 kind: CiliumClusterwideNetworkPolicy
 metadata:
@@ -15,20 +16,9 @@ spec:
     ingress: true
     egress: true
   egress:
-    # Upstream DNS forwarder (link-local, world)
-    - toEntities:
-        - world
-        - host
-        - remote-node
-      toPorts:
-        - ports:
-            - port: "53"
-              protocol: UDP
-            - port: "53"
-              protocol: TCP
-    # Résolution DNS dans le cluster
-    - toEndpoints:
-        - {}
+    - toCIDR:
+        - 192.168.200.69/32 # TrueNAS AdGuard
+        - 192.168.201.1/32 # UDM fallback
       toPorts:
         - ports:
             - port: "53"
