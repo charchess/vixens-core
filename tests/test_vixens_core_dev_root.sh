@@ -13,4 +13,13 @@ grep -Fq 'name: vixens-core-dev-bootstrap' "${overlay}/bootstrap-marker.yaml"
 grep -Fq 'vixens.lab/environment: dev' "${overlay}/bootstrap-marker.yaml"
 
 kustomize build "${overlay}" >/dev/null
+
+for retired_root in infra-root perso-root fabric-root; do
+  [[ ! -e "${overlay}/apps/${retired_root}.yaml" ]]
+  ! kustomize build "${overlay}" | grep -Fq "name: ${retired_root}"
+done
+
+argocd_dev="${root}/apps/00-infra/argocd/overlays/dev"
+! kustomize build "${argocd_dev}" | grep -Fq 'kind: ServiceMonitor'
+
 printf 'PASS: vixens-core dev root overlay renders.\n'
