@@ -9,6 +9,32 @@ resources:
 components:
 
 patches:
+  # Dev does not install the Prometheus Operator CRDs; do not render CRs that
+  # depend on ServiceMonitor before that separately owned API is available.
+  - target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: ServiceMonitor
+      name: argocd-repo-server
+    patch: |-
+      $patch: delete
+      apiVersion: monitoring.coreos.com/v1
+      kind: ServiceMonitor
+      metadata:
+        name: argocd-repo-server
+        namespace: argocd
+  - target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: ServiceMonitor
+      name: argocd-server
+    patch: |-
+      $patch: delete
+      apiVersion: monitoring.coreos.com/v1
+      kind: ServiceMonitor
+      metadata:
+        name: argocd-server
+        namespace: argocd
   - path: patches/repo-server-resources.yaml
   - path: patches/repo-server-copyutil-fix.yaml
   - path: patches/argocd-params.yaml
