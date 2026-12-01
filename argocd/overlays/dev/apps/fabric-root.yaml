@@ -5,7 +5,9 @@ metadata:
   name: fabric-root
   namespace: argocd
   labels:
-    vixens.io/domain: core
+    vixens.io/domain: fabric
+    vixens.io/declared-by: core
+    vixens.io/workload-source: vixens-fabric
     vixens.io/component: domain-root
   annotations:
     argocd.argoproj.io/sync-wave: "20"

@@ -5,7 +5,9 @@ metadata:
   name: perso-prod-root
   namespace: argocd
   labels:
-    vixens.io/domain: core
+    vixens.io/domain: perso
+    vixens.io/declared-by: core
+    vixens.io/workload-source: vixens-perso
     vixens.io/component: domain-root
   annotations:
     argocd.argoproj.io/sync-wave: "10"
