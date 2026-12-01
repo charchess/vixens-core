@@ -4,6 +4,9 @@ kind: Application
 metadata:
   name: core-argocd
   namespace: argocd
+  labels:
+    vixens.lab/environment: dev
+    vixens.lab/managed-by: gitops
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
   finalizers:
@@ -17,3 +20,8 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
