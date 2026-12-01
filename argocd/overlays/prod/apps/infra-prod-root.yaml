@@ -5,7 +5,9 @@ metadata:
   name: infra-prod-root
   namespace: argocd
   labels:
-    vixens.io/domain: core
+    vixens.io/domain: infra
+    vixens.io/declared-by: core
+    vixens.io/workload-source: vixens-infra
     vixens.io/component: domain-root
   annotations:
     argocd.argoproj.io/sync-wave: "10"
