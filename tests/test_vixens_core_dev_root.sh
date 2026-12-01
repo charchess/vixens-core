@@ -22,4 +22,9 @@ done
 argocd_dev="${root}/apps/00-infra/argocd/overlays/dev"
 ! kustomize build "${argocd_dev}" | grep -Fq 'kind: ServiceMonitor'
 
-printf 'PASS: vixens-core dev root overlay renders.\n'
+for excluded_app in core-nfs-storage core-synelia-csi-umi; do
+  ! kustomize build "${overlay}" | grep -Fq "name: ${excluded_app}"
+done
+! kustomize build "${overlay}" | grep -Eqi 'truenas|synelia-csi|nfs-storage'
+
+printf 'PASS: vixens-core dev root overlay renders with Core-only exclusions.\n'
