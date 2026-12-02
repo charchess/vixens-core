@@ -1,0 +1,33 @@
+---
+# Platform destination namespaces required by Core dev Applications.
+# They are real namespaces; only external integrations behind their workloads
+# may be mocked or excluded by their own dev overlays.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: external-secrets
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: traefik
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cert-manager
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: snapshot-controller
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: local-path-storage
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nfs-storage
