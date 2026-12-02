@@ -18,3 +18,4 @@ resources:
   - apps/traefik-middlewares.yaml
   - apps/cert-manager-config.yaml
   - apps/argocd.yaml
+  - apps/victoria-metrics.yaml
