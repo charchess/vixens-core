@@ -9,6 +9,10 @@ service:
   type: LoadBalancer
   annotations:
     io.cilium/lb-ipam-ips: 192.168.208.70
+# Development-specific values: CrowdSec is not part of the Core dev bootstrap.
+# Do not mount its production-derived key; middleware deployment is gated on the
+# dev mock/security layer.
+volumes: []
 # ============================================================================
 # Development-Specific Settings
 # ============================================================================
