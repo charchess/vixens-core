@@ -25,3 +25,6 @@ spec:
       enabled: true
       prune: true
       selfHeal: true
+    syncOptions:
+      # ArgoCD CRDs exceed the client-side apply annotation limit.
+      - ServerSideApply=true
