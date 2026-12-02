@@ -5,7 +5,6 @@ namespace: argocd
 resources:
   - bootstrap-marker.yaml
   - apps/snapshot-controller.yaml
-  - apps/coredns.yaml
   - apps/priority-classes.yaml
   - apps/external-secrets.yaml
   - apps/shared-namespaces.yaml

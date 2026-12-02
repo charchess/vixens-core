@@ -1,8 +1,13 @@
 ---
+# Dev storage contract: preserve the production-facing class names while
+# implementing them through the single-node local-path provisioner. `rwx` is a
+# single-node compatibility mock, not a portable or HA RWX backend.
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: local-path-delete
+  name: storage-rwo-delete
+  labels:
+    vixens.io/storage-implementation: local-path-dev
 provisioner: rancher.io/local-path
 reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
@@ -10,7 +15,33 @@ volumeBindingMode: WaitForFirstConsumer
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: local-path-retain
+  name: storage-rwo-retain
+  labels:
+    vixens.io/storage-implementation: local-path-dev
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: storage-rwx-delete
+  labels:
+    vixens.io/storage-implementation: local-path-dev
+  annotations:
+    vixens.io/rwx-contract: single-node-local-mock
+provisioner: rancher.io/local-path
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: storage-rwx-retain
+  labels:
+    vixens.io/storage-implementation: local-path-dev
+  annotations:
+    vixens.io/rwx-contract: single-node-local-mock
 provisioner: rancher.io/local-path
 reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer
