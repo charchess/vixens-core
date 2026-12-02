@@ -153,11 +153,6 @@ securityContext:
 # ============================================================================
 # Fast-start bypass (traefik starts in < 10s)
 # ============================================================================
-volumes:
-  - name: crowdsec-bouncer-key
-    mountPath: /var/run/secrets/crowdsec
-    type: secret
-
 additionalVolumeMounts:
   - name: plugins-storage
     mountPath: /plugins-storage
