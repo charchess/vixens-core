@@ -29,3 +29,8 @@ spec:
     - repoURL: https://github.com/charchess/vixens-core.git
       targetRevision: main
       ref: values
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true

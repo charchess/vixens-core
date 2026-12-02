@@ -26,9 +26,9 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-# Single replica for dev
+# Single replica for dev: exposes the private dev ingress contract.
 deployment:
-  replicas: 0
+  replicas: 1
 # PDB (match prod pattern)
 podDisruptionBudget:
   enabled: true
