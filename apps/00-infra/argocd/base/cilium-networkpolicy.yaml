@@ -33,6 +33,17 @@ spec:
     # argocd-controller → kube-apiserver (manage cluster resources, watch CRDs)
     - toEntities:
         - kube-apiserver
+    # Every Argo component must resolve Git/Helm/SSO endpoints through CoreDNS.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
     # argocd-repo-server → git/helm repos, argocd-server → SSO/webhooks
     - toEntities:
         - world
