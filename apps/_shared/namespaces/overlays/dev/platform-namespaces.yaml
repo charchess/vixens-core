@@ -20,14 +20,4 @@ metadata:
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: snapshot-controller
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: local-path-storage
----
-apiVersion: v1
-kind: Namespace
-metadata:
   name: nfs-storage
