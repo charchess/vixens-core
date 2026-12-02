@@ -18,3 +18,8 @@ spec:
     server: https://kubernetes.default.svc
     # Cilium CRDs are cluster-scoped, but convention is kube-system
     namespace: kube-system
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
