@@ -18,4 +18,5 @@ resources:
   - apps/traefik-middlewares.yaml
   - apps/cert-manager-config.yaml
   - apps/argocd.yaml
+  - apps/prometheus-operator-crds.yaml
   - apps/victoria-metrics.yaml
