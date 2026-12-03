@@ -1,0 +1,11 @@
+---
+# Keep exactly one VMSingle CR in dev: the Kustomize overlay owns its local
+# storage, tolerations and compact resource profile.
+vmsingle:
+  enabled: false
+external:
+  vm:
+    read:
+      url: http://vmsingle-vm-stack.monitoring.svc:8428
+    write:
+      url: http://vmsingle-vm-stack.monitoring.svc:8428

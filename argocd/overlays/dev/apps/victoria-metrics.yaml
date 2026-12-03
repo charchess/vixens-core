@@ -19,6 +19,7 @@ spec:
         releaseName: victoria-metrics
         valueFiles:
           - $values/apps/02-monitoring/victoria-metrics/base/values.yaml
+          - $values/apps/02-monitoring/victoria-metrics/values/dev.yaml
     - repoURL: https://github.com/charchess/vixens-core.git
       targetRevision: main
       ref: values
