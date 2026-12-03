@@ -1,0 +1,21 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: local-path-provisioner
+spec:
+  template:
+    spec:
+      containers:
+        - name: local-path-provisioner
+          command:
+            - local-path-provisioner
+            - --debug
+            - start
+            - --config
+            - /etc/config/config.json
+            - --configmap-name
+            - local-path-config
+            # Required by local-path-provisioner when its dev-only helper uses
+            # hostNetwork to avoid a short-lived Cilium endpoint allocation.
+            - --allow-unsafe-helper-pod-template
