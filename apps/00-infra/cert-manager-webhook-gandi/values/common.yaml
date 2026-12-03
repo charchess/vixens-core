@@ -9,6 +9,11 @@
 # Must match the group used in ClusterIssuer
 replicaCount: 1
 groupName: acme.truxonline.com
+certManager:
+  namespace: cert-manager
+  # The Helm chart defaults to `cert-manager`, while this deployment names the
+  # controller ServiceAccount `core-cert-manager`.
+  serviceAccountName: core-cert-manager
 # ============================================================================
 # Control Plane Tolerations
 # ============================================================================

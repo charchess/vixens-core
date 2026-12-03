@@ -21,6 +21,10 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: monitoring
   egress:
+    # The aggregated webhook loads authentication configuration through the
+    # Kubernetes API before serving its health and admission endpoints.
+    - toEntities:
+        - kube-apiserver
     # gandi webhook → api.gandi.net (DNS-01 TXT record management)
     - toEntities:
         - world

@@ -17,6 +17,17 @@ spec:
             - port: "8429"
               protocol: TCP
   egress:
+    # vmagent resolves in-cluster scrape targets through CoreDNS.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
     # vmagent → all cluster pods (scrapes metrics from every namespace)
     - toEntities:
         - cluster
@@ -84,6 +95,9 @@ spec:
         - ports:
             - port: "8880"
               protocol: TCP
+            # vmagent scrapes the vmalert metrics endpoint.
+            - port: "8080"
+              protocol: TCP
   egress:
     # vmalert → VMSingle query API
     - toEndpoints:
@@ -125,8 +139,8 @@ spec:
     # DNS required by Cilium FQDN policy below.
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s:k8s-app: kube-dns
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
       toPorts:
         - ports:
             - port: "53"
