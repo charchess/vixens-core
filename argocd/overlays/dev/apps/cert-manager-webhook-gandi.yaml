@@ -8,6 +8,7 @@ metadata:
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
+    vixens.io/reconcile-after-bootstrap: "2026-12-03"
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
