@@ -1,11 +1,28 @@
 ---
-# Keep exactly one VMSingle CR in dev: the Kustomize overlay owns its local
-# storage, tolerations and compact resource profile.
+# Keep Helm as the sole VMSingle owner, matching production. The values differ
+# only where dev intentionally uses one control-plane and local ephemeral data.
 vmsingle:
-  enabled: false
-external:
-  vm:
-    read:
-      url: http://vmsingle-vm-stack.monitoring.svc:8428
-    write:
-      url: http://vmsingle-vm-stack.monitoring.svc:8428
+  enabled: true
+  spec:
+    retentionPeriod: "7d"
+    storage:
+      storageClassName: storage-rwo-delete
+      # Clear the retained production PV pin; dev provisions its own local PVC.
+      volumeName: ""
+      resources:
+        requests:
+          storage: 5Gi
+    resources:
+      requests:
+        cpu: 25m
+        memory: 128Mi
+      limits:
+        cpu: 250m
+        memory: 512Mi
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+    podMetadata:
+      labels:
+        vixens.io/sizing.vmsingle: B-micro
