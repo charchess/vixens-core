@@ -8,6 +8,9 @@ kind: ConfigMap
 metadata:
   name: argocd-cm
 data:
+  # Required for application overlays using HelmChartInflationGenerator.
+  # This enables rendering only; chart sources and values remain Git-controlled.
+  kustomize.buildOptions: --enable-helm
   resource.customizations.ignoreDifferences.apps_Deployment: |
     jqPathExpressions:
       - '.spec.revisionHistoryLimit'
