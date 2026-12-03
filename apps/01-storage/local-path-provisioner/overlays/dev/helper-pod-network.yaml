@@ -4,6 +4,15 @@ kind: ConfigMap
 metadata:
   name: local-path-config
 data:
+  config.json: |-
+    {
+      "nodePathMap": [
+        {
+          "node": "DEFAULT_PATH_FOR_NON_LISTED_NODES",
+          "paths": ["/var/mnt/vixens-dev-rwo"]
+        }
+      ]
+    }
   # The helper only creates/removes a node-local directory. Using host networking
   # avoids a Cilium endpoint allocation for this short-lived provisioning pod.
   helperPod.yaml: |-
