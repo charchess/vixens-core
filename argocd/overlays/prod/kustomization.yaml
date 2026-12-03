@@ -36,3 +36,4 @@ resources:
   - apps/fabric-prod-root.yaml
   - apps/perso-prod-root.yaml
   - apps/vixens-app-of-apps.yaml
+  - appprojects/shared-databases.yaml
