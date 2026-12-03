@@ -10,6 +10,7 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "0"
+    vixens.io/reconcile-after-bootstrap: "2026-12-03"
 spec:
   project: default
   destination:

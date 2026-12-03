@@ -9,6 +9,7 @@ metadata:
     vixens.lab/managed-by: gitops
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
+    vixens.io/reconcile-after-bootstrap: "2026-12-03"
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
