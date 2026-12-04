@@ -13,16 +13,14 @@ data:
         }
       ]
     }
-  # The helper only creates/removes a node-local directory. Using host networking
-  # avoids a Cilium endpoint allocation for this short-lived provisioning pod.
+  # The helper only creates/removes a node-local directory. It uses the normal
+  # pod network; the dedicated Talos UserVolume supplies its writable hostPath.
   helperPod.yaml: |-
     apiVersion: v1
     kind: Pod
     metadata:
       name: helper-pod
     spec:
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
