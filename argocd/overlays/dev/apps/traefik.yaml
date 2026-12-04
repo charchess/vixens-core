@@ -21,11 +21,13 @@ spec:
     # Helm chart from Traefik repository
     - repoURL: https://helm.traefik.io/traefik
       chart: traefik
-      targetRevision: v25.0.0
+      # Dev-only major-version trial: validate v3 ingress status publication
+      # against the Cilium LoadBalancer before any production upgrade.
+      targetRevision: v43.1.0
       helm:
         valueFiles:
-          - $values/apps/00-infra/traefik/values/common.yaml
-          - $values/apps/00-infra/traefik/values/dev.yaml
+          - $values/apps/00-infra/traefik/values/common-v3.yaml
+          - $values/apps/00-infra/traefik/values/dev-v3.yaml
     # Values from Git repository
     - repoURL: https://github.com/charchess/vixens-core.git
       targetRevision: main

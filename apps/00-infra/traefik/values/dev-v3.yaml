@@ -1,0 +1,16 @@
+---
+# Dev-only values for Traefik v3. The production v2 values remain untouched.
+service:
+  annotations:
+    io.cilium/lb-ipam-ips: 192.168.208.70
+  spec:
+    type: LoadBalancer
+volumes: []
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+deployment:
+  replicas: 1
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 0

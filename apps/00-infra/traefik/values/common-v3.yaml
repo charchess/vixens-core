@@ -1,0 +1,79 @@
+---
+# Dev-only translation of common.yaml for Traefik chart v43 / Proxy v3.
+providers:
+  kubernetesCRD:
+    enabled: true
+    allowCrossNamespace: true
+  kubernetesIngress:
+    enabled: true
+    allowExternalNameServices: true
+    publishedService:
+      enabled: true
+api:
+  dashboard: true
+  insecure: true
+log:
+  level: DEBUG
+accessLog:
+  enabled: true
+additionalArguments:
+  - --entrypoints.web.http.redirections.entrypoint.to=websecure
+  - --entrypoints.web.http.redirections.entrypoint.scheme=https
+  - --entrypoints.websecure.http.tls=true
+priorityClassName: vixens-high
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
+ports:
+  web:
+    port: 80
+    exposedPort: 80
+    expose: {default: true}
+  websecure:
+    port: 443
+    exposedPort: 443
+    expose: {default: true}
+  mqtt: {port: 1883, exposedPort: 1883, expose: {default: true}, protocol: TCP}
+  coiot: {port: 5683, exposedPort: 5683, expose: {default: true}, protocol: UDP}
+  dns-tcp: {port: 53, exposedPort: 53, expose: {default: true}, protocol: TCP}
+  dns-udp: {port: 53, exposedPort: 53, expose: {default: true}, protocol: UDP}
+  syslog-tcp: {port: 514, exposedPort: 514, expose: {default: true}, protocol: TCP}
+  syslog-udp: {port: 514, exposedPort: 514, expose: {default: true}, protocol: UDP}
+  slimproto-tcp: {port: 3483, exposedPort: 3483, expose: {default: true}, protocol: TCP}
+  slimproto-udp: {port: 3483, exposedPort: 3483, expose: {default: true}, protocol: UDP}
+  smtp: {port: 25, exposedPort: 25, expose: {default: true}, protocol: TCP}
+  smtps: {port: 465, exposedPort: 465, expose: {default: true}, protocol: TCP}
+  submission: {port: 587, exposedPort: 587, expose: {default: true}, protocol: TCP}
+  imaps: {port: 993, exposedPort: 993, expose: {default: true}, protocol: TCP}
+  frigate-api: {port: 5000, exposedPort: 5000, expose: {default: true}, protocol: TCP}
+  frigate-rtsp: {port: 8554, exposedPort: 8554, expose: {default: true}, protocol: TCP}
+  frigate-webrtc: {port: 8555, exposedPort: 8555, expose: {default: true}, protocol: TCP}
+  traefik: {port: 9000, exposedPort: 9000, expose: {default: false}}
+podSecurityContext:
+  seccompProfile: {type: RuntimeDefault}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    add: [NET_BIND_SERVICE]
+    drop: [ALL]
+additionalVolumeMounts:
+  - name: plugins-storage
+    mountPath: /plugins-storage
+deployment:
+  additionalVolumes:
+    - name: plugins-storage
+      emptyDir: {}
+  podAnnotations:
+    vixens.io/fast-start: "true"
+    vixens.io/service-binding: "false"
+    vixens.io/noingressneeded: "true"
+    vixens.io/no-long-connections: "true"
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9100"
+    prometheus.io/path: "/metrics"
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+    goldilocks.fairwinds.com/enabled: "true"
+    vpa.kubernetes.io/updateMode: "Off"
+  revisionHistoryLimit: 3
