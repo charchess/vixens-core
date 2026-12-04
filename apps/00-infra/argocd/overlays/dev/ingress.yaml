@@ -9,7 +9,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web
     traefik.ingress.kubernetes.io/router.middlewares: traefik-redirect-https@kubernetescrd
 spec:
-  ingressClassName: traefik
+  ingressClassName: core-traefik
   rules:
     - host: argocd.dev.truxonline.com
       http:
@@ -36,7 +36,7 @@ metadata:
     gethomepage.dev/group: Infrastructure
     cert-manager.io/cluster-issuer: letsencrypt-staging
 spec:
-  ingressClassName: traefik
+  ingressClassName: core-traefik
   tls:
     - hosts:
         - argocd.dev.truxonline.com
