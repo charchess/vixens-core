@@ -136,6 +136,10 @@ spec:
             - port: "9093"
               protocol: TCP
   egress:
+    # config-init reads the generated Alertmanager config Secret through the
+    # in-cluster Kubernetes API before the StatefulSet can start.
+    - toEntities:
+        - kube-apiserver
     # DNS required by Cilium FQDN policy below.
     - toEndpoints:
         - matchLabels:

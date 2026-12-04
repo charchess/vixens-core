@@ -26,3 +26,15 @@ vmsingle:
     podMetadata:
       labels:
         vixens.io/sizing.vmsingle: B-micro
+
+# Dev must start and evaluate alerts without publishing notifications externally.
+alertmanager:
+  spec:
+    # Let the chart manage the generated config Secret instead of the external
+    # production-style configSecret.
+    configSecret: ""
+  config:
+    route:
+      receiver: blackhole
+    receivers:
+      - name: blackhole
