@@ -1,6 +1,6 @@
 ---
-apiVersion: monitoring.coreos.com/v1
-kind: ServiceMonitor
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
 metadata:
   name: hubble-metrics
   namespace: monitoring
@@ -20,7 +20,7 @@ spec:
       interval: 30s
       # #96: retain only aggregate deny-health metrics. Drop all endpoint,
       # workload, IP and port labels before the metrics leave the scrape path.
-      metricRelabelings:
+      metricRelabelConfigs:
         - action: keep
           sourceLabels:
             - __name__
