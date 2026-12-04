@@ -36,5 +36,7 @@ alertmanager:
   config:
     route:
       receiver: blackhole
+      # Replace the inherited Discord child route; dev emits no external alerts.
+      routes: []
     receivers:
       - name: blackhole
