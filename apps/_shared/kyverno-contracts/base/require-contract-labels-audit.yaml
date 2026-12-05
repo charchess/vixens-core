@@ -9,10 +9,13 @@ metadata:
     policies.kyverno.io/severity: low
 spec:
   # Audit first: CI/BOM remains the primary contract-resolution gate.
-  validationFailureAction: Audit
+  admission: true
   background: false
+  emitWarning: false
+  validationFailureAction: Audit
   rules:
     - name: require-contract-ownership
+      skipBackgroundRequests: true
       match:
         any:
           - resources:
@@ -23,6 +26,7 @@ spec:
                 - Job
                 - CronJob
       validate:
+        allowExistingViolations: true
         message: Workloads must declare vixens.io/layer, domain and owner.
         pattern:
           metadata:
