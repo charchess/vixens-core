@@ -21,6 +21,17 @@ spec:
     # cert-manager → world (ACME: Let's Encrypt, DNS-01 Gandi API)
     - toEntities:
         - world
+    # cert-manager → CoreDNS (resolve ACME and DNS provider endpoints)
+    - toEndpoints:
+        - matchLabels:
+            k8s-app: kube-dns
+            io.kubernetes.pod.namespace: kube-system
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
     # cert-manager → gandi webhook (DNS-01 solver, same namespace)
     - toEndpoints:
         - matchLabels:
