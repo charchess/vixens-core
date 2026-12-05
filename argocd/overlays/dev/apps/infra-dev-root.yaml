@@ -22,6 +22,16 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
+  # The child is an Argo Application. Its tracking annotation and controller
+  # status are runtime ownership metadata, not declarative Infra drift.
+  ignoreDifferences:
+    - group: argoproj.io
+      kind: Application
+      name: policy-reporter
+      namespace: argocd
+      jsonPointers:
+        - /metadata/annotations/argocd.argoproj.io~1tracking-id
+        - /status
   syncPolicy:
     automated:
       prune: true
