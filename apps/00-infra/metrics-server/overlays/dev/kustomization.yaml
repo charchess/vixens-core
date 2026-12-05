@@ -10,5 +10,3 @@ patches:
     name: metrics-server
 resources:
 - ../../base
-components:
-- ../../../../_shared/components/dev-hibernate
