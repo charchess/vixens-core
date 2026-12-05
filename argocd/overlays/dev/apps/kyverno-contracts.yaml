@@ -10,6 +10,15 @@ metadata:
     argocd.argoproj.io/sync-wave: "6"
 spec:
   project: default
+  # Kyverno defaults these fields server-side. They are not desired-state drift.
+  ignoreDifferences:
+    - group: kyverno.io
+      kind: ClusterPolicy
+      jsonPointers:
+        - /spec/admission
+        - /spec/emitWarning
+        - /spec/rules/0/skipBackgroundRequests
+        - /spec/rules/0/validate/allowExistingViolations
   source:
     repoURL: https://github.com/charchess/vixens-core.git
     targetRevision: main
