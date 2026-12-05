@@ -1,0 +1,32 @@
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-vixens-contract-labels
+  annotations:
+    policies.kyverno.io/title: Require Vixens contract labels
+    policies.kyverno.io/category: Platform contracts
+    policies.kyverno.io/severity: low
+spec:
+  # Audit first: CI/BOM remains the primary contract-resolution gate.
+  validationFailureAction: Audit
+  background: false
+  rules:
+    - name: require-contract-ownership
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+                - StatefulSet
+                - DaemonSet
+                - Job
+                - CronJob
+      validate:
+        message: Workloads must declare vixens.io/layer, domain and owner.
+        pattern:
+          metadata:
+            labels:
+              vixens.io/layer: "?*"
+              vixens.io/domain: "?*"
+              vixens.io/owner: "?*"
