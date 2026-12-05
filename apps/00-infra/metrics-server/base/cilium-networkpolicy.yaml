@@ -29,6 +29,14 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
+    # Cilium's Service map resolves that ClusterIP to the Talos API backend
+    # on TCP/6443; permit the post-translation API path as well.
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
     - toEntities:
         - host
         - remote-node
