@@ -20,9 +20,11 @@ spec:
             - port: "10250"
               protocol: TCP
   egress:
-    # Metrics Server registers and queries through the Kubernetes API.
-    - toEntities:
-        - kube-apiserver
+    # The in-cluster client uses the kubernetes.default Service ClusterIP.
+    - toServices:
+        - k8sService:
+            serviceName: kubernetes
+            namespace: default
       toPorts:
         - ports:
             - port: "443"
