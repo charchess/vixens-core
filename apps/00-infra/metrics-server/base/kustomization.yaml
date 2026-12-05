@@ -12,10 +12,10 @@ patches:
         value: metrics-server
       - op: add
         path: /metadata/labels/app.kubernetes.io~1instance
-        value: metrics-server
+        value: core-metrics-server
       - op: add
         path: /metadata/labels/app.kubernetes.io~1part-of
-        value: infrastructure
+        value: vixens-core
       - op: add
         path: /metadata/labels/app.kubernetes.io~1managed-by
         value: argocd

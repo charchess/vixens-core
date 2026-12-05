@@ -19,12 +19,6 @@ spec:
         - ports:
             - port: "10250"
               protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: monitoring
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: keda
   egress:
     - toEntities:
         - host
