@@ -18,6 +18,7 @@ resources:
   - apps/traefik-middlewares.yaml
   - apps/cert-manager-config.yaml
   - apps/argocd.yaml
+  - apps/infra-dev-root.yaml
   - apps/metrics-server.yaml
   - apps/kyverno.yaml
   - apps/kyverno-contracts.yaml
