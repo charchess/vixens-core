@@ -20,6 +20,13 @@ spec:
             - port: "10250"
               protocol: TCP
   egress:
+    # Metrics Server registers and queries through the Kubernetes API.
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
     - toEntities:
         - host
         - remote-node
