@@ -8,10 +8,6 @@ metadata:
     vixens.lab/environment: dev
     vixens.lab/managed-by: gitops
   annotations:
-    # Wait for the Traefik Application (wave 0) and its Cilium LoadBalancer
-    # status before creating ArgoCD Ingresses. Traefik then copies that status
-    # to the Ingresses on their first observed event.
-    argocd.argoproj.io/sync-wave: "20"
     argocd.argoproj.io/compare-options: IgnoreExtraneous
     vixens.io/reconcile-after-bootstrap: "2026-12-03"
   finalizers:
