@@ -18,7 +18,7 @@ jobs:
     name: Repository hygiene
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - name: Verify governance and contract boundary
@@ -34,14 +34,14 @@ jobs:
     name: GitHub Actions lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: rhysd/actionlint@v1.7.12
 
   yaml-lint:
     name: YAML syntax and style
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pinned YAML linter
         run: python3 -m pip install --disable-pip-version-check yamllint==1.37.1
       - name: Lint all repository YAML
@@ -56,7 +56,7 @@ jobs:
     name: Secret scanning
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v3
@@ -67,7 +67,7 @@ jobs:
     name: Kustomize render
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: imranismail/setup-kustomize@v2
         with:
           kustomize-version: '5.5.0'
@@ -90,7 +90,7 @@ jobs:
     name: Scope boundary
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assert no active ArgoCD handoff or secret material
         run: |
           python3 - <<'PYTHON'
@@ -118,7 +118,7 @@ jobs:
     name: Component release-channel contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assert release workflow safety invariants
         run: bash tests/test_component_release_channel.sh
 
@@ -126,7 +126,7 @@ jobs:
     name: Infra prod root channel contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Assert Infra production root follows its local channel
