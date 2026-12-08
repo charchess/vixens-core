@@ -48,6 +48,10 @@ spec:
           policyExceptions:
             enabled: true
             namespace: kyverno
+        # The chart's post-sync cleanup hook pins a deleted Bitnami kubectl tag.
+        # Dev does not need report cleanup to enforce the Core policy contract.
+        policyReportsCleanup:
+          enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: kyverno
