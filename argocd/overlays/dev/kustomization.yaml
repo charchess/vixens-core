@@ -24,3 +24,6 @@ resources:
   - apps/kyverno-contracts.yaml
   - apps/prometheus-operator-crds.yaml
   - apps/victoria-metrics.yaml
+  # Explicitly approved isolated Perso-domain test broker; this does not activate
+  # the wider Perso catalog.
+  - apps/perso-emqx.yaml
