@@ -24,3 +24,5 @@ resources:
   - apps/kyverno-contracts.yaml
   - apps/prometheus-operator-crds.yaml
   - apps/victoria-metrics.yaml
+  # Product-domain root; sequenced after Infra contracts at wave 30.
+  - apps/perso-dev-root.yaml
