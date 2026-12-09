@@ -5,6 +5,15 @@ service:
     io.cilium/lb-ipam-ips: 192.168.208.70
   spec:
     type: LoadBalancer
+# The published-Service mode is present but does not update Ingress status in
+# this Talos/Cilium dev path even after a controller restart. The dev VIP is a
+# Terraform-declared fixed contract, so publish it explicitly to Ingresses.
+providers:
+  kubernetesIngress:
+    publishedService:
+      enabled: false
+    ingressEndpoint:
+      ip: 192.168.208.70
 volumes: []
 resources:
   requests: {cpu: 100m, memory: 128Mi}
