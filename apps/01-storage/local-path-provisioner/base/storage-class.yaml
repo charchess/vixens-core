@@ -1,47 +1,45 @@
 ---
-# Dev storage contract: preserve the production-facing class names while
-# implementing them through the single-node local-path provisioner. `rwx` is a
-# single-node compatibility mock, not a portable or HA RWX backend.
+# Dev storage contract: every class uses the managed NFS appliance on VLAN 111.
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: storage-rwo-delete
   labels:
-    vixens.io/storage-implementation: local-path-dev
-provisioner: rancher.io/local-path
+    vixens.io/storage-implementation: nfs-dev
+provisioner: vixens.io/dev-nfs
 reclaimPolicy: Delete
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: storage-rwo-retain
   labels:
-    vixens.io/storage-implementation: local-path-dev
-provisioner: rancher.io/local-path
+    vixens.io/storage-implementation: nfs-dev
+provisioner: vixens.io/dev-nfs
 reclaimPolicy: Retain
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: storage-rwx-delete
   labels:
-    vixens.io/storage-implementation: local-path-dev
+    vixens.io/storage-implementation: nfs-dev
   annotations:
-    vixens.io/rwx-contract: single-node-local-mock
-provisioner: rancher.io/local-path
+    vixens.io/rwx-contract: nfs-vlan111
+provisioner: vixens.io/dev-nfs
 reclaimPolicy: Delete
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: storage-rwx-retain
   labels:
-    vixens.io/storage-implementation: local-path-dev
+    vixens.io/storage-implementation: nfs-dev
   annotations:
-    vixens.io/rwx-contract: single-node-local-mock
-provisioner: rancher.io/local-path
+    vixens.io/rwx-contract: nfs-vlan111
+provisioner: vixens.io/dev-nfs
 reclaimPolicy: Retain
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
