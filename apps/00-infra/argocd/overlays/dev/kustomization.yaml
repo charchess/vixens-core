@@ -38,6 +38,7 @@ patches:
   - path: patches/repo-server-resources.yaml
   - path: patches/repo-server-copyutil-fix.yaml
   - path: patches/argocd-params.yaml
+  - path: patches/argocd-cm-victoria-health.yaml
   - target:
       group: apps
       version: v1
