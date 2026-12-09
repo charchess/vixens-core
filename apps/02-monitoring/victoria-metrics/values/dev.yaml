@@ -1,6 +1,14 @@
 ---
 # Keep Helm as the sole VMSingle owner, matching production. The values differ
 # only where dev intentionally uses one control-plane and local ephemeral data.
+# Use cert-manager's atomic Certificate/CA injection flow for the operator webhook.
+# The chart's generated TLS Secret can briefly expose an unmatched cert/key pair
+# during a fresh Argo bootstrap, making the API server reject webhook calls.
+victoria-metrics-operator:
+  admissionWebhooks:
+    certManager:
+      enabled: true
+
 vmsingle:
   enabled: true
   spec:
