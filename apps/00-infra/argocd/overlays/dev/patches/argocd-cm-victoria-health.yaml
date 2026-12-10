@@ -49,7 +49,7 @@ data:
     hs = {}
     if obj.status ~= nil and obj.status.observedGeneration ~= nil and obj.metadata.generation ~= nil and obj.status.observedGeneration == obj.metadata.generation then
       for _, condition in ipairs(obj.status.conditions or {}) do
-        if condition.status == "True" and string.match(condition.type or "", "/Applied$") then
+        if condition.status == "True" and condition.reason == "ConfigParsedAndApplied" then
           hs.status = "Healthy"
           hs.message = "VictoriaMetrics agent applied the current scrape configuration"
           return hs
