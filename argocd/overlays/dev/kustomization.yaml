@@ -13,7 +13,7 @@ resources:
   - apps/cert-manager.yaml
   - apps/cert-manager-secrets.yaml
   - apps/traefik.yaml
-  - apps/nfs-subdir-external-provisioner.yaml
+  - apps/local-path-provisioner.yaml
   - apps/cert-manager-webhook-gandi.yaml
   - apps/traefik-middlewares.yaml
   - apps/cert-manager-config.yaml
