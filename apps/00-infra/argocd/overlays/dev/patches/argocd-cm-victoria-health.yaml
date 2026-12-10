@@ -4,6 +4,7 @@ kind: ConfigMap
 metadata:
   name: argocd-cm
 data:
+  kustomize.buildOptions: --enable-helm
   resource.customizations.health.operator.victoriametrics.com_VMSingle: |
     hs = {}
     if obj.status ~= nil and obj.status.observedGeneration ~= nil and obj.metadata.generation ~= nil and obj.status.observedGeneration == obj.metadata.generation then
