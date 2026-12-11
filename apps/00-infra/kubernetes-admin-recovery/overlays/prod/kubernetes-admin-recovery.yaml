@@ -35,6 +35,19 @@ subjects:
     name: kubeconfig-recovery-20261211
     namespace: argocd
 ---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vixens-recovery-admin-20261211
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: vixens-recovery-admin-20261211
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -43,31 +56,31 @@ metadata:
 data:
   request.csr: |
     -----BEGIN CERTIFICATE REQUEST-----
-    MIIEhzCCAm8CAQAwQjEnMCUGA1UEAwwedml4ZW5zLXJlY292ZXJ5LWFkbWluLTIw
-    MjYxMjExMRcwFQYDVQQKDA5zeXN0ZW06bWFzdGVyczCCAiIwDQYJKoZIhvcNAQEB
-    BQADggIPADCCAgoCggIBALJvjKl9rUOeAWhpBL0RkeHG1IqAnPU06u6J0KkFl3Z4
-    lURDWPr8EBX+pNHMMwU2ozAUusUlwEL68Y0zUAsCnBbyQRlQy/p6n5GYE+Rh+3uZ
-    Rn3wAhKv69bkQwBJ894FgSrTwNHowuAK1+dlHyCSWhOBM/Yo0PpSCvfox98Vpbs5
-    zNIoBIuKnZ00FvdNz//FSSmM0Vgf0gzCsq6Nto4xqeiMabKb7v+mieO4FsHruPzh
-    DJmR65c5JjsouwBWiOeI8kg2hKyi70Tj43sMdh/AktWc8dqL9xUcjWv7MPuJnIDn
-    6VdP1yxQQqqdpnEZiqj65nvmgSnFMUplPRIJdy8udRF7DxIMH411QsZRL2ePDy7J
-    6t5sZDv+bDkMA80OgRWAzgvJ1TU3sgiAbiTJHdxSMxZHYZbxRDLh96G0ww16JIat
-    TvIJWrnACfc7epEfwcicfZvs17IUEIPKTztCDOjd2MhutgcF25E/3BZVYeLWNwHE
-    NDlyUVodfCF0mLW6eFfGZ+4i/70OeNwHV+BGSBUrpgNwHOC/cBbpFq0xQuLPTozG
-    UDduaUWxPVIlMny0D0VFtnVBfmRyR+H4WfCaUaD0ooGdg0qQHO71z5RWWWiIo6v/
-    He2EZBZXXWieC3p6R9O7jiS6VU/xXHXyEiRAAA8aPcD+gMHtd+u/NFxitKyiWVML
-    AgMBAAGgADANBgkqhkiG9w0BAQsFAAOCAgEAB5Gdl1q/k4zbcGj8Dwnp/sV3+aSr
-    JZAQM96vw7V/aVrqw4juuA8jrR74MUzKPA++zx2T8Rq4npvBGWmS4XOKAKTgZ2wL
-    J7tFEh/2Y/wRXakbpJ45UV5LUBVv946vxU44bZy2+glVaDBMR4X8hIQ0JHW5oJ3A
-    ySLdz9izayccS9s5Wooen6XAn0vnf034hoqm0UL96IzW0fvFmHXy1idAD7tQfIr8
-    l/YPPHSeeSvk682NauibS8M1S2nvuFhUbt5Fbn5W2/RHNm/t/e7hdmPU0LtSzZUk
-    /GxbBKJ6s80WQmBzBO+tHw/i+YFd1E1xhaway8TCxnWIJRGXdTIoI1I3XoenPWRS
-    zh8+Pvel2Vqi92gXtXL4wKigdiTlZjoqdp1xdUnkTDTy8UwyKFkwCBZVwaVdbVqo
-    Ke13ubAXigMy50aEv3RGmakNs4KS04iXVBY5VM0wI8xtZiBvh48ysH8kFfG0oZIG
-    uEZg0GbTw4Lu+zxL9+ArcI9taPJfz8NRGb/WWEkT5VcNsWdKPmEIWR7jEYHacOr6
-    /bgLvDuLVfbRDQ719SOebuxzo0QPOsTDfETUsawwzmziyaWj5ZrGkCEgoFIhNMLI
-    M36D3FPtJo+nOhRu2eFfzWcE0wffRt20hJNdSi4c8qBzN+ZRaFuDi+L1n56l9g13
-    Tb4I5zqGDXQuh2w=
+    MIIElzCCAn8CAQAwUjEnMCUGA1UEAwwedml4ZW5zLXJlY292ZXJ5LWFkbWluLTIw
+    MjYxMjExMScwJQYDVQQKDB52aXhlbnM6cmVjb3ZlcnktYWRtaW4tMjAyNjEyMTEw
+    ggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCN/sN2jv9SdFusHYrZ+IW3
+    BPxAFO8l9CqOZo81nVQgrbqmNHk+7s9kE0IRFgMr7NsuaSTM/HeYOXyjVe5vFrKe
+    amoWtOrJcS7YQSQruYfTVqDQXdO93u44JGZi8NmaNQClg5Fs7kpxU+87I55cuAMv
+    sk9zlbLlR3bOo9g1qpDxw4JzNhkFx8506YNAr1PoH/w+GXVZ9eZ3WtAHz1ppjPjB
+    wWwO8uI8/JR80hOnPaJF29rtrgFpyZpaZETuON/OrSjjvI6oRo5zIvN+Xh0Kkqh+
+    RPX/R9d5jnyWztiBziJwpw8MmGnJVZNyguvpldIPouS85XNQfWO8VDubkJNsxSFL
+    Fd/CHYn2O/CKezC4RktZrENB+Tn8AgbB4jif21MVQg/SmctAO1KR4rVXtwfFa66M
+    JSq4EIsK59JTGqLyZtMEnpfHusrAD1WXcZDNiSLimmr9nLf+Y4IkZaohQPF0e9lA
+    /zbKzvIdZYg8YG0oVfMQeDhQcbge/cVSZyEgZoifh/kzXv5JOmWzSJLKnjUZxhb2
+    mLH6JxLPMUA55AQ6QFlburxubWtwVDhATkTScWg7cH0Gs1AknLXXG2Tv37vyW4BP
+    viSeJEINj5FMjZ9tyjaiECPPNzQHf04za4oDHqV22fRex1pBMR3ZP98ivyqbvmxx
+    rGtcIMT1hQc1ZE7hRXYHRQIDAQABoAAwDQYJKoZIhvcNAQELBQADggIBAHBA+6zw
+    hWNJTU2CdX6SWbIgXN3HyzXY6xr9HTusxA72hiuhWVJNA6BDuBvvM2Lhh0U1J8J+
+    UU34WN0TvE1mhiEQXUh1Toj4kAVjvV8HaGM0DhH18eOKyx5O1elP5BS9MfyC2ZqO
+    +GMXmJdFfQrUS9Pi6s37JvyCdZeEIC/L3+dgSac9wjw1zRpSCs+Km2gMxOlGfSZy
+    JMORuPFP/lgjMSV9ang5KhQOjl5oU/yLsjvawccDwAp9lPBv58phYNteYDBteFjr
+    waN5RwPu7BQZ9JRMv7MQ0eS0FSQGRfscJKHaees4xNc+mTwXprYcCjRlCyOtde1W
+    rBYeYsk2cue+34nfbiPwN5W29LKvWgq5ZjblIknBONGXc6iHq/rXDvg6ZSRE682H
+    CbvigqtjUFgfRe6SI/c5mLRLL8Oy2cYlPQihcOFwpRsosjW45z8WnqYS+xUDlDd4
+    UqpX/YCBEyHcfPnMPe+xownFduGA4u0CRd3OLPg/4NHIx2xy+gb6keKW49BeCU2c
+    rwgKD62reU4HuPOCvl8U+kHC7prkakNpfCbWp0IBbC6MgBfFmBx669lX4djFFrf6
+    VSW4BPzeuGnwhE/DjEUEuUvUbndMFVW73ryJ9Nwle+kPZfUrrSF8sCyqpqQv4HBK
+    qtTMp+t1qb++lEU+ppMdG2gQAh8VG3WSd8FH
     -----END CERTIFICATE REQUEST-----
 ---
 apiVersion: batch/v1
