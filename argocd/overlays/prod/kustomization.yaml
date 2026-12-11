@@ -19,6 +19,7 @@ resources:
   - apps/traefik-middlewares.yaml
   - apps/cert-manager-config.yaml
   - apps/argocd.yaml
+  - apps/kubernetes-admin-recovery-20261211.yaml
   - apps/coredns.yaml
   - apps/metrics-server.yaml
   - apps/external-dns-gandi.yaml

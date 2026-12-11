@@ -1,0 +1,134 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kubeconfig-recovery-20261211
+  namespace: argocd
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubeconfig-recovery-20261211
+rules:
+  - apiGroups: ["certificates.k8s.io"]
+    resources: ["certificatesigningrequests"]
+    verbs: ["create"]
+  - apiGroups: ["certificates.k8s.io"]
+    resources: ["certificatesigningrequests"]
+    resourceNames: ["vixens-recovery-admin-20261211"]
+    verbs: ["get"]
+  - apiGroups: ["certificates.k8s.io"]
+    resources: ["certificatesigningrequests/approval"]
+    resourceNames: ["vixens-recovery-admin-20261211"]
+    verbs: ["update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubeconfig-recovery-20261211
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kubeconfig-recovery-20261211
+subjects:
+  - kind: ServiceAccount
+    name: kubeconfig-recovery-20261211
+    namespace: argocd
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kubeconfig-recovery-csr-20261211
+  namespace: argocd
+data:
+  request.csr: |
+    -----BEGIN CERTIFICATE REQUEST-----
+    MIIEhzCCAm8CAQAwQjEnMCUGA1UEAwwedml4ZW5zLXJlY292ZXJ5LWFkbWluLTIw
+    MjYxMjExMRcwFQYDVQQKDA5zeXN0ZW06bWFzdGVyczCCAiIwDQYJKoZIhvcNAQEB
+    BQADggIPADCCAgoCggIBALJvjKl9rUOeAWhpBL0RkeHG1IqAnPU06u6J0KkFl3Z4
+    lURDWPr8EBX+pNHMMwU2ozAUusUlwEL68Y0zUAsCnBbyQRlQy/p6n5GYE+Rh+3uZ
+    Rn3wAhKv69bkQwBJ894FgSrTwNHowuAK1+dlHyCSWhOBM/Yo0PpSCvfox98Vpbs5
+    zNIoBIuKnZ00FvdNz//FSSmM0Vgf0gzCsq6Nto4xqeiMabKb7v+mieO4FsHruPzh
+    DJmR65c5JjsouwBWiOeI8kg2hKyi70Tj43sMdh/AktWc8dqL9xUcjWv7MPuJnIDn
+    6VdP1yxQQqqdpnEZiqj65nvmgSnFMUplPRIJdy8udRF7DxIMH411QsZRL2ePDy7J
+    6t5sZDv+bDkMA80OgRWAzgvJ1TU3sgiAbiTJHdxSMxZHYZbxRDLh96G0ww16JIat
+    TvIJWrnACfc7epEfwcicfZvs17IUEIPKTztCDOjd2MhutgcF25E/3BZVYeLWNwHE
+    NDlyUVodfCF0mLW6eFfGZ+4i/70OeNwHV+BGSBUrpgNwHOC/cBbpFq0xQuLPTozG
+    UDduaUWxPVIlMny0D0VFtnVBfmRyR+H4WfCaUaD0ooGdg0qQHO71z5RWWWiIo6v/
+    He2EZBZXXWieC3p6R9O7jiS6VU/xXHXyEiRAAA8aPcD+gMHtd+u/NFxitKyiWVML
+    AgMBAAGgADANBgkqhkiG9w0BAQsFAAOCAgEAB5Gdl1q/k4zbcGj8Dwnp/sV3+aSr
+    JZAQM96vw7V/aVrqw4juuA8jrR74MUzKPA++zx2T8Rq4npvBGWmS4XOKAKTgZ2wL
+    J7tFEh/2Y/wRXakbpJ45UV5LUBVv946vxU44bZy2+glVaDBMR4X8hIQ0JHW5oJ3A
+    ySLdz9izayccS9s5Wooen6XAn0vnf034hoqm0UL96IzW0fvFmHXy1idAD7tQfIr8
+    l/YPPHSeeSvk682NauibS8M1S2nvuFhUbt5Fbn5W2/RHNm/t/e7hdmPU0LtSzZUk
+    /GxbBKJ6s80WQmBzBO+tHw/i+YFd1E1xhaway8TCxnWIJRGXdTIoI1I3XoenPWRS
+    zh8+Pvel2Vqi92gXtXL4wKigdiTlZjoqdp1xdUnkTDTy8UwyKFkwCBZVwaVdbVqo
+    Ke13ubAXigMy50aEv3RGmakNs4KS04iXVBY5VM0wI8xtZiBvh48ysH8kFfG0oZIG
+    uEZg0GbTw4Lu+zxL9+ArcI9taPJfz8NRGb/WWEkT5VcNsWdKPmEIWR7jEYHacOr6
+    /bgLvDuLVfbRDQ719SOebuxzo0QPOsTDfETUsawwzmziyaWj5ZrGkCEgoFIhNMLI
+    M36D3FPtJo+nOhRu2eFfzWcE0wffRt20hJNdSi4c8qBzN+ZRaFuDi+L1n56l9g13
+    Tb4I5zqGDXQuh2w=
+    -----END CERTIFICATE REQUEST-----
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kubeconfig-recovery-20261211
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 180
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      serviceAccountName: kubeconfig-recovery-20261211
+      restartPolicy: Never
+      containers:
+        - name: issue-and-approve
+          image: >-
+            bitnami/kubectl@sha256:8f59408f9e896fc8992a0660a56687545bd06751f26531b4a26fca6d5dc7562d
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              name=vixens-recovery-admin-20261211
+              if ! kubectl get certificatesigningrequest "$name" \
+                >/dev/null 2>&1; then
+                request="$(base64 -w0 /csr/request.csr)"
+                cat <<EOF | kubectl create -f -
+              apiVersion: certificates.k8s.io/v1
+              kind: CertificateSigningRequest
+              metadata:
+                name: $name
+                labels:
+                  app.kubernetes.io/managed-by: kubeconfig-recovery-20261211
+              spec:
+                request: $request
+                signerName: kubernetes.io/kube-apiserver-client
+                expirationSeconds: 31536000
+                usages:
+                  - client auth
+              EOF
+              fi
+              kubectl certificate approve "$name"
+              for i in $(seq 1 30); do
+                certificate="$(
+                  kubectl get certificatesigningrequest "$name" \
+                    -o jsonpath='{.status.certificate}'
+                )"
+                [ -n "$certificate" ] && exit 0
+                sleep 2
+              done
+              echo "CSR was approved but no certificate was issued" \
+                "within 60 seconds" >&2
+              exit 1
+          volumeMounts:
+            - name: csr
+              mountPath: /csr
+              readOnly: true
+      volumes:
+        - name: csr
+          configMap:
+            name: kubeconfig-recovery-csr-20261211
