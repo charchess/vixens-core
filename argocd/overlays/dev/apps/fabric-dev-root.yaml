@@ -1,0 +1,35 @@
+---
+# Approved dev-only Fabric domain root. Fabric follows the Infra (20) and
+# Perso (30) roots so its cluster capabilities exist before reconciliation.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fabric-dev-root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    vixens.io/layer: product
+    vixens.io/domain: fabric
+    vixens.io/owner: core
+    vixens.io/workload-source: vixens-fabric
+    vixens.io/contract-version: v1
+  annotations:
+    argocd.argoproj.io/sync-wave: "40"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/charchess/vixens-fabric.git
+    targetRevision: main
+    path: argocd/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - ServerSideDiff=true
