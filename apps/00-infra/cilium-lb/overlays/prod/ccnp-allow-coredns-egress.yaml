@@ -17,6 +17,8 @@ spec:
     egress: true
   egress:
     - toCIDR:
+        - 192.168.200.21/32 # Internal DNS / DC1
+        - 192.168.200.22/32 # Internal DNS / DC2
         - 192.168.200.69/32 # TrueNAS AdGuard
         - 192.168.201.1/32 # UDM fallback
       toPorts:
