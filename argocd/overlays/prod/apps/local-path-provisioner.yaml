@@ -4,8 +4,6 @@ kind: Application
 metadata:
   name: core-local-path-provisioner
   namespace: argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "0"
 spec:
@@ -18,6 +16,7 @@ spec:
     server: https://kubernetes.default.svc
     namespace: local-path-storage
   syncPolicy:
+    preserveResourcesOnDeletion: true
     automated:
       enabled: true
       prune: true
