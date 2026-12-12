@@ -11,9 +11,9 @@ replicaCount: 1
 groupName: acme.truxonline.com
 certManager:
   namespace: cert-manager
-  # The Helm chart defaults to `cert-manager`, while this deployment names the
-  # controller ServiceAccount `core-cert-manager`.
-  serviceAccountName: core-cert-manager
+  # DNS-01 Challenge reconciliation runs under cert-manager's controller
+  # ServiceAccount. The webhook chart's solver RBAC must bind that identity.
+  serviceAccountName: cert-manager
 # ============================================================================
 # Control Plane Tolerations
 # ============================================================================
