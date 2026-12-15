@@ -22,6 +22,9 @@ resources:
   - apps/kyverno.yaml
   - apps/kyverno-contracts.yaml
   - apps/prometheus-operator-crds.yaml
+  # CNPG is a shared platform API required before Fabric tenant reconciliation.
+  - apps/cloudnative-pg-crds.yaml
+  - apps/cloudnative-pg.yaml
   - apps/victoria-metrics.yaml
   # Product-domain roots follow the Infra contracts.
   - apps/perso-dev-root.yaml
