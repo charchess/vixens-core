@@ -1,0 +1,27 @@
+---
+# Dev least-privilege lane for Fabric-owned tenant database declarations.
+# It cannot mutate the shared CNPG Cluster, its storage or platform policies.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: shared-databases
+  namespace: argocd
+  labels:
+    vixens.io/domain: core
+    vixens.io/declared-by: core
+    vixens.io/workload-source: vixens-core
+spec:
+  description: Least-privilege delivery lane for Fabric shared-CNPG tenants in dev
+  sourceRepos:
+    - https://github.com/charchess/vixens-fabric.git
+  destinations:
+    - namespace: databases
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: external-secrets.io
+      kind: ExternalSecret
+    - group: postgresql.cnpg.io
+      kind: Database
+    - group: postgresql.cnpg.io
+      kind: DatabaseRole
