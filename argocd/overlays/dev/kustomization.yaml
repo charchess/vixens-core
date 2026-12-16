@@ -29,3 +29,4 @@ resources:
   # Product-domain roots follow the Infra contracts.
   - apps/perso-dev-root.yaml
   - apps/fabric-dev-root.yaml
+  - appprojects/shared-databases.yaml
