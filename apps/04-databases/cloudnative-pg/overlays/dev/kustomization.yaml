@@ -8,3 +8,13 @@ labels:
   - pairs:
       environment: dev
     includeSelectors: false
+patches:
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: cloudnative-pg
+    patch: |-
+      - op: add
+        path: /spec/ingress/0/fromEntities/-
+        value: host
