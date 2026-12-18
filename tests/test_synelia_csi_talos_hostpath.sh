@@ -29,5 +29,8 @@ grep -Fq 'RespectIgnoreDifferences=true' "${prod_rendered}"
 grep -Fq 'name: core-synelia-dev-csi' "${dev_rendered}"
 grep -Fq '.spec.template.spec.volumes[] | select(.name == "iscsi-dir")' "${dev_rendered}"
 grep -Fq 'RespectIgnoreDifferences=true' "${dev_rendered}"
+grep -Fq 'name: core-kyverno' "${dev_rendered}"
+grep -Fq 'path: apps/00-infra/kyverno/base/policies' "${dev_rendered}"
+grep -Fq 'group: kyverno.io' "${dev_rendered}"
 
 printf 'PASS: TrueNAS CSI hostPath mutation is scoped and Argo-aware.\n'
