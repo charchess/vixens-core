@@ -28,6 +28,8 @@ resources:
   - apps/cloudnative-pg.yaml
   - apps/victoria-metrics.yaml
   # Product-domain roots follow the Infra contracts.
-  - apps/perso-dev-root.yaml
+  # vixens-perso is intentionally disabled in dev; retain its manifest file
+  # for an explicit future re-enable, but do not render its Argo root.
+  # - apps/perso-dev-root.yaml
   - apps/fabric-dev-root.yaml
   - appprojects/shared-databases.yaml
