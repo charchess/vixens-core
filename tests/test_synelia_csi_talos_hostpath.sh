@@ -21,7 +21,13 @@ grep -Fq -- '- synelia-prod-csi' "${policy_rendered}"
 grep -Fq -- '- synelia-dev-csi-node' "${policy_rendered}"
 grep -Fq -- '- synelia-dev-csi' "${policy_rendered}"
 grep -Fq 'value: iscsi-dir' "${policy_rendered}"
-grep -Fq 'type: ""' "${policy_rendered}"
+grep -Fq 'patchesJson6902:' "${policy_rendered}"
+grep -Fq -- 'op: remove' "${policy_rendered}"
+grep -Fq 'path: /spec/template/spec/volumes/{{elementIndex}}/hostPath/type' "${policy_rendered}"
+if grep -Fq 'type: ""' "${policy_rendered}"; then
+  echo 'FAIL: empty hostPath.type does not remove the chart field on admission' >&2
+  exit 1
+fi
 
 grep -Fq 'name: core-synelia-prod-csi' "${prod_rendered}"
 grep -Fq '.spec.template.spec.volumes[] | select(.name == "iscsi-dir")' "${prod_rendered}"
