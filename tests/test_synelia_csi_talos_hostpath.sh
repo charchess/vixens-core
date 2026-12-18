@@ -28,6 +28,7 @@ if grep -Fq 'type: ""' "${policy_rendered}"; then
   echo 'FAIL: empty hostPath.type does not remove the chart field on admission' >&2
   exit 1
 fi
+grep -Fq 'vixens.io/talos-hostpath-policy: "v2"' "$root/apps/01-storage/synelia-csi/dev/values.yaml"
 
 grep -Fq 'name: core-synelia-prod-csi' "${prod_rendered}"
 grep -Fq '.spec.template.spec.volumes[] | select(.name == "iscsi-dir")' "${prod_rendered}"
