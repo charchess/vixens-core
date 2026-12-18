@@ -49,11 +49,9 @@ spec:
                 - key: "{{ element.name }}"
                   operator: Equals
                   value: iscsi-dir
-            patchStrategicMerge:
-              spec:
-                template:
-                  spec:
-                    volumes:
-                      - (name): iscsi-dir
-                        hostPath:
-                          type: ""
+            # An empty scalar strategic merge does not remove the chart's
+            # existing `hostPath.type: Directory`. Delete only this field on
+            # the named CSI volume; Talos then accepts its iscsi-tools mount.
+            patchesJson6902: |-
+              - op: remove
+                path: /spec/template/spec/volumes/{{elementIndex}}/hostPath/type
