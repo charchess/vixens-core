@@ -12,5 +12,8 @@ patches:
       name: openbao
     patch: |-
       - op: replace
+        path: /spec/provider/vault/server
+        value: https://openbao.dev.truxonline.com
+      - op: replace
         path: /spec/provider/vault/auth/tokenSecretRef/name
         value: openbao-token
