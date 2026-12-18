@@ -31,6 +31,16 @@ spec:
               operations:
                 - CREATE
                 - UPDATE
+          - resources:
+              kinds:
+                - DaemonSet
+              namespaces:
+                - synelia-dev-csi
+              names:
+                - synelia-dev-csi-node
+              operations:
+                - CREATE
+                - UPDATE
       mutate:
         foreach:
           - list: request.object.spec.template.spec.volumes
