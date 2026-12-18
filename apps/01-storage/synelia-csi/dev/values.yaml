@@ -46,8 +46,8 @@ node:
     vixens.io/no-long-connections: "true"
     vixens.io/nometrics: "true"
     vixens.io/service-binding: "false"
-    # Reapplies this template after the scoped Kyverno hostPath policy lands.
-    vixens.io/talos-hostpath-policy: "v1"
+    # Forces a dev-only DaemonSet admission after the JSON Patch policy repair.
+    vixens.io/talos-hostpath-policy: "v2"
     vixens.io/sizing-rationale: "Privileged Talos CSI node on development"
   resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 250m, memory: 384Mi}}
 volumeSnapshotClass: {enabled: false}
