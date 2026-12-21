@@ -41,6 +41,12 @@ failed to resolve iSCSI portal ID: no iSCSI portal listens on 192.168.111.20
 - RWX: NFSv4.1, `storage-rwx-{retain,delete}`, `Immediate`.
 - RWO: iSCSI ext4, `storage-rwo-{retain,delete}`, `WaitForFirstConsumer`.
 - RWO XFS: iSCSI XFS, `storage-rwo-xfs-{retain,delete}`, `WaitForFirstConsumer`.
+- Dev capacity adapter: `storage-rwo-sparse-retain` is iSCSI ext4 with the same
+  Retain and `WaitForFirstConsumer` lifecycle, but declares `sparse: "true"`.
+  It is deliberately dev-only for the 20Gi shared PostgreSQL claim: the small
+  development pool has retained non-sparse ZVOL reservations, while the physical
+  pool has adequate free space. It does not replace or alter the six canonical
+  prod-compatible StorageClasses.
 - Driver identity: `synelia.dev.csi.truenas.io`.
 - Data sets: `tank/k8s/vixens/nfs` and `tank/k8s/vixens/iscsi`.
 
