@@ -28,6 +28,17 @@ spec:
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: databases
+    # cloudnative-pg operator → Immich's dedicated CNPG instance status API.
+    # This is intentionally limited to the operator health/status endpoint;
+    # PostgreSQL traffic remains governed by the database instance policy.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: immich
+            cnpg.io/cluster: immich-database
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
     # cloudnative-pg operator → Barman Cloud CNPG-I plugin
     - toEndpoints:
         - matchLabels:
