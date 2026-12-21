@@ -55,6 +55,9 @@ storageClasses:
   - {name: storage-rwx-retain, isDefault: false, reclaimPolicy: Retain, volumeBindingMode: Immediate, allowVolumeExpansion: true, mountOptions: [nfsvers=4.1], parameters: {protocol: nfs, pool: tank, datasetPath: k8s/vixens/nfs, compression: LZ4}}
   - {name: storage-rwx-delete, isDefault: false, reclaimPolicy: Delete, volumeBindingMode: Immediate, allowVolumeExpansion: true, mountOptions: [nfsvers=4.1], parameters: {protocol: nfs, pool: tank, datasetPath: k8s/vixens/nfs, compression: LZ4}}
   - {name: storage-rwo-retain, isDefault: false, reclaimPolicy: Retain, volumeBindingMode: WaitForFirstConsumer, allowVolumeExpansion: true, parameters: {protocol: iscsi, pool: tank, datasetPath: k8s/vixens/iscsi, fsType: ext4, compression: LZ4}}
+  # Dev capacity adapter: retain the 20Gi CNPG contract without pre-reserving the
+  # full ZVOL. Existing canonical classes remain byte-for-byte prod-compatible.
+  - {name: storage-rwo-sparse-retain, isDefault: false, reclaimPolicy: Retain, volumeBindingMode: WaitForFirstConsumer, allowVolumeExpansion: true, parameters: {protocol: iscsi, pool: tank, datasetPath: k8s/vixens/iscsi, fsType: ext4, compression: LZ4, sparse: "true"}}
   - {name: storage-rwo-delete, isDefault: false, reclaimPolicy: Delete, volumeBindingMode: WaitForFirstConsumer, allowVolumeExpansion: true, parameters: {protocol: iscsi, pool: tank, datasetPath: k8s/vixens/iscsi, fsType: ext4, compression: LZ4}}
   - {name: storage-rwo-xfs-retain, isDefault: false, reclaimPolicy: Retain, volumeBindingMode: WaitForFirstConsumer, allowVolumeExpansion: true, parameters: {protocol: iscsi, pool: tank, datasetPath: k8s/vixens/iscsi, fsType: xfs, compression: LZ4}}
   - {name: storage-rwo-xfs-delete, isDefault: false, reclaimPolicy: Delete, volumeBindingMode: WaitForFirstConsumer, allowVolumeExpansion: true, parameters: {protocol: iscsi, pool: tank, datasetPath: k8s/vixens/iscsi, fsType: xfs, compression: LZ4}}

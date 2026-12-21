@@ -12,9 +12,11 @@ grep -Fqx '  url: wss://openbao.dev.truxonline.com:8443/api/current' "$values"
 grep -Fqx '  nfsServer: 192.168.111.20' "$values"
 grep -Fqx '  iscsiPortal: "192.168.111.20:3260"' "$values"
 grep -Fqx '  insecureSkipTLS: false' "$values"
-grep -Fqx '    vixens.io/talos-hostpath-policy: "v1"' "$values"
+grep -Fqx '    vixens.io/talos-hostpath-policy: "v2"' "$values"
 ! grep -Eqi 'insecure(skip)?tls:[[:space:]]*true|vixens/prod/' "$values" "$app" "$policy" "$secret"
-for c in storage-rwx-retain storage-rwx-delete storage-rwo-retain storage-rwo-delete storage-rwo-xfs-retain storage-rwo-xfs-delete; do grep -Fq "name: ${c}" "$values"; done
+for c in storage-rwx-retain storage-rwx-delete storage-rwo-retain storage-rwo-sparse-retain storage-rwo-delete storage-rwo-xfs-retain storage-rwo-xfs-delete; do grep -Fq "name: ${c}" "$values"; done
+grep -Fq 'name: storage-rwo-sparse-retain' "$values"
+grep -Fq 'sparse: "true"' "$values"
 grep -Fq '192.168.208.220/32' "$policy"
 grep -Fq '192.168.111.20/32' "$policy"
 grep -Fq 'key: vixens/dev/apps/01-storage/synelia-csi/api' "$secret"
