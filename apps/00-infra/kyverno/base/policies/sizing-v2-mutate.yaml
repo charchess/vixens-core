@@ -38,6 +38,39 @@ spec:
   validationFailureAction: Audit
   background: false
   rules:
+    # CNPG inheritedMetadata reaches generated Pods after admission. The database
+    # therefore needs a selector-based admission rule rather than a Pod label.
+    - name: immich-cnpg-postgres-sizing
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - immich
+              selector:
+                matchLabels:
+                  cnpg.io/cluster: immich-database
+      mutate:
+        foreach:
+          - list: "request.object.spec.containers || '[]'"
+            preconditions:
+              all:
+                - key: "{{ element.name }}"
+                  operator: Equals
+                  value: postgres
+            patchStrategicMerge:
+              spec:
+                containers:
+                  - (name): postgres
+                    resources:
+                      requests:
+                        cpu: "200m"
+                        memory: "2Gi"
+                      limits:
+                        cpu: "2000m"
+                        memory: "4Gi"
+
     # Rule 1: Main containers with explicit v2 sizing labels
     - name: v2-container-sizing
       match:
