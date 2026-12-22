@@ -48,9 +48,11 @@ spec:
                 - Pod
               namespaces:
                 - immich
-              selector:
-                matchLabels:
-                  cnpg.io/cluster: immich-database
+              # CNPG adds its labels after the CREATE admission request. The
+              # generated primary Pod name is therefore the stable pre-admission
+              # identity for this single-instance database.
+              names:
+                - immich-database-1
       mutate:
         foreach:
           - list: "request.object.spec.containers || '[]'"
