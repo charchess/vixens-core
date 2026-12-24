@@ -54,7 +54,7 @@ metadata:
     app.kubernetes.io/part-of: truenas-dev-csi
 spec:
   backoffLimit: 0
-  activeDeadlineSeconds: 600
+  activeDeadlineSeconds: 900
   ttlSecondsAfterFinished: 60
   template:
     metadata:
@@ -78,7 +78,7 @@ spec:
           command: [/bin/sh, -ec]
           args:
             - |
-              for attempt in $(seq 1 120); do
+              for attempt in $(seq 1 180); do
                 ready="$(kubectl get clusterpolicy mutate-truenas-csi-talos-hostpath -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null || true)"
                 [ "$ready" = True ] && exit 0
                 sleep 5
