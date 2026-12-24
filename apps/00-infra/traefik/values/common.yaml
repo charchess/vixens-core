@@ -36,9 +36,11 @@ ingressRoute:
 # Kubernetes legacy strategic merge key is only `port`, so Argo's client-side
 # apply cannot reconcile any later Service-port change. Scope SSA to this
 # Service only; Kubernetes uses the correct (port, protocol) list identity.
+# Disable Argo's client-side-to-server-side migration for this already-invalid
+# client-side patch shape: that migration itself uses the legacy patch first.
 service:
   annotations:
-    argocd.argoproj.io/sync-options: ServerSideApply=true
+    argocd.argoproj.io/sync-options: ServerSideApply=true,ClientSideApplyMigration=false
 priorityClassName: vixens-high
 # From /root/terravixens/terraform/modules/shared/locals.tf
 tolerations:
