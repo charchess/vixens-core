@@ -7,3 +7,4 @@ resources:
   - namespace.yaml
   - externalsecret.yaml
   - networkpolicy.yaml
+  - kyverno-admission-gate.yaml
