@@ -94,6 +94,11 @@ ports:
     exposedPort: 3483
     expose: true
     protocol: UDP
+  netbird-stun-udp: # NetBird STUN for external NAT traversal
+    port: 3478
+    exposedPort: 3478
+    expose: true
+    protocol: UDP
   smtp: # Mail SMTP entrant (MX → Stalwart, Phase 4)
     port: 25
     exposedPort: 25
