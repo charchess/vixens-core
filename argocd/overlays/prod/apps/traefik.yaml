@@ -35,8 +35,11 @@ spec:
     # Argo must select SSA before its client-side dry-run. The Traefik Service
     # intentionally has both 3483/TCP and 3483/UDP, which legacy strategic
     # merge cannot represent safely.
+    # Disable client-side migration at the same scope: Argo runs that legacy
+    # patch before it can read the Service-level exception.
     syncOptions:
       - ServerSideApply=true
+      - ClientSideApplyMigration=false
     automated:
       enabled: true
       prune: true
