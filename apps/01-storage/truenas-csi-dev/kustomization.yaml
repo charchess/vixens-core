@@ -2,7 +2,7 @@
 # Companion resources for the default-off official development CSI staging app.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: synelia-dev-csi
+namespace: truenas-dev-csi
 resources:
   - namespace.yaml
   - externalsecret.yaml

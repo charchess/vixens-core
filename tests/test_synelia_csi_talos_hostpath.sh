@@ -18,8 +18,8 @@ kustomize build "${dev_overlay}" >"${dev_rendered}"
 grep -Fq 'name: mutate-truenas-csi-talos-hostpath' "${policy_rendered}"
 grep -Fq -- '- synelia-prod-csi-node' "${policy_rendered}"
 grep -Fq -- '- synelia-prod-csi' "${policy_rendered}"
-grep -Fq -- '- synelia-dev-csi-node' "${policy_rendered}"
-grep -Fq -- '- synelia-dev-csi' "${policy_rendered}"
+grep -Fq -- '- truenas-dev-csi-node' "${policy_rendered}"
+grep -Fq -- '- truenas-dev-csi' "${policy_rendered}"
 grep -Fq 'value: iscsi-dir' "${policy_rendered}"
 grep -Fq 'patchesJson6902:' "${policy_rendered}"
 grep -Fq -- 'op: remove' "${policy_rendered}"
@@ -28,12 +28,12 @@ if grep -Fq 'type: ""' "${policy_rendered}"; then
   echo 'FAIL: empty hostPath.type does not remove the chart field on admission' >&2
   exit 1
 fi
-grep -Fq 'vixens.io/talos-hostpath-policy: "v2"' "$root/apps/01-storage/synelia-csi/dev/values.yaml"
+grep -Fq 'vixens.io/talos-hostpath-policy: "v2"' "$root/apps/01-storage/truenas-csi-dev/values.yaml"
 
 grep -Fq 'name: core-synelia-prod-csi' "${prod_rendered}"
 grep -Fq '.spec.template.spec.volumes[] | select(.name == "iscsi-dir")' "${prod_rendered}"
 grep -Fq 'RespectIgnoreDifferences=true' "${prod_rendered}"
-grep -Fq 'name: core-synelia-dev-csi' "${dev_rendered}"
+grep -Fq 'name: core-truenas-dev-csi' "${dev_rendered}"
 grep -Fq '.spec.template.spec.volumes[] | select(.name == "iscsi-dir")' "${dev_rendered}"
 grep -Fq 'RespectIgnoreDifferences=true' "${dev_rendered}"
 grep -Fq 'name: core-kyverno' "${dev_rendered}"

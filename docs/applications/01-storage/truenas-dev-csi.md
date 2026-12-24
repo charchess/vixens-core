@@ -5,13 +5,13 @@ Tracked by #204.
 ## Scope and ownership
 
 This document records the non-Kubernetes TrueNAS development prerequisite for
-`core-synelia-dev-csi`. Kubernetes desired state remains owned by this
+`core-truenas-dev-csi`. Kubernetes desired state remains owned by this
 repository and Argo CD. The TrueNAS portal is an appliance setting, created
 through the authenticated TrueNAS API; it is not represented as a Kubernetes
 resource and must not be reconstructed by placing an API credential in Git.
 
 The CSI control-plane API remains strict TLS at the URL declared in
-`apps/01-storage/synelia-csi/dev/values.yaml`. This document contains no
+`apps/01-storage/truenas-csi-dev/values.yaml`. This document contains no
 credentials, tokens, kubeconfigs, or certificate material.
 
 ## Network boundary

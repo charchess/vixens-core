@@ -1,7 +1,7 @@
 ---
 # Official truenas/truenas-csi v1.4.0 — Vixens development TrueNAS provider.
-fullnameOverride: synelia-dev-csi
-driverName: synelia.dev.csi.truenas.io
+fullnameOverride: truenas-dev-csi
+driverName: truenas.dev.csi.truenas.io
 kubeletDir: /var/lib/kubelet
 logLevel: 2
 
@@ -12,7 +12,7 @@ truenas:
   # Kubernetes storage traffic remains on the private, non-routed storage VLAN.
   nfsServer: 192.168.111.20
   iscsiPortal: "192.168.111.20:3260"
-  existingSecret: synelia-dev-csi-credentials
+  existingSecret: truenas-dev-csi-credentials
   existingSecretKey: api-key
   insecureSkipTLS: false
 

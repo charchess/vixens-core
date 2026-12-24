@@ -4,9 +4,9 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: synelia-dev-csi
+  name: truenas-dev-csi
   labels:
-    app.kubernetes.io/part-of: synelia-dev-csi
+    app.kubernetes.io/part-of: truenas-dev-csi
     # CSI node plugins require host mounts, host namespaces and privileged mode.
     # This exception is confined to the dedicated CSI namespace.
     pod-security.kubernetes.io/enforce: privileged

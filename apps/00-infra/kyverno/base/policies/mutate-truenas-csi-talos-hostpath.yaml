@@ -35,9 +35,9 @@ spec:
               kinds:
                 - DaemonSet
               namespaces:
-                - synelia-dev-csi
+                - truenas-dev-csi
               names:
-                - synelia-dev-csi-node
+                - truenas-dev-csi-node
               operations:
                 - CREATE
                 - UPDATE
