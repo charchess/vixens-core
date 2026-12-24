@@ -30,8 +30,15 @@ ingressRoute:
   dashboard:
     enabled: false
 # ============================================================================
-# Priority and Tolerations
+# Production-Specific Settings
 # ============================================================================
+# The Service deliberately exposes SlimProto on 3483/TCP and 3483/UDP. The
+# Kubernetes legacy strategic merge key is only `port`, so Argo's client-side
+# apply cannot reconcile any later Service-port change. Scope SSA to this
+# Service only; Kubernetes uses the correct (port, protocol) list identity.
+service:
+  annotations:
+    argocd.argoproj.io/sync-options: ServerSideApply=true
 priorityClassName: vixens-high
 # From /root/terravixens/terraform/modules/shared/locals.tf
 tolerations:
