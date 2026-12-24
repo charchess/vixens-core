@@ -4,7 +4,7 @@ kind: Application
 metadata:
   name: core-truenas-dev-csi
   namespace: argocd
-  annotations: {argocd.argoproj.io/sync-wave: "0"}
+  annotations: {argocd.argoproj.io/sync-wave: "5"}
   labels: {vixens.io/domain: core}
 spec:
   project: default
