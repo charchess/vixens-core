@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: core-synelia-dev-csi
+  name: core-truenas-dev-csi
   namespace: argocd
   annotations: {argocd.argoproj.io/sync-wave: "0"}
   labels: {vixens.io/domain: core}
@@ -13,20 +13,20 @@ spec:
       chart: truenas-csi
       targetRevision: 1.4.0
       helm:
-        releaseName: synelia-dev-csi
-        valueFiles: [$values/apps/01-storage/synelia-csi/dev/values.yaml]
+        releaseName: truenas-dev-csi
+        valueFiles: [$values/apps/01-storage/truenas-csi-dev/values.yaml]
     - repoURL: https://github.com/charchess/vixens-core.git
       targetRevision: main
       ref: values
     - repoURL: https://github.com/charchess/vixens-core.git
       targetRevision: main
-      path: apps/01-storage/synelia-csi/dev
-  destination: {server: https://kubernetes.default.svc, namespace: synelia-dev-csi}
+      path: apps/01-storage/truenas-csi-dev
+  destination: {server: https://kubernetes.default.svc, namespace: truenas-dev-csi}
   ignoreDifferences:
     - group: apps
       kind: DaemonSet
-      namespace: synelia-dev-csi
-      name: synelia-dev-csi-node
+      namespace: truenas-dev-csi
+      name: truenas-dev-csi-node
       jqPathExpressions:
         - .spec.template.spec.volumes[] | select(.name == "iscsi-dir")
   syncPolicy:

@@ -1,9 +1,9 @@
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
-metadata: {name: synelia-dev-csi-controller-egress, namespace: synelia-dev-csi}
+metadata: {name: truenas-dev-csi-controller-egress, namespace: truenas-dev-csi}
 spec:
-  endpointSelector: {matchLabels: {app: synelia-dev-csi-controller}}
+  endpointSelector: {matchLabels: {app: truenas-dev-csi-controller}}
   egress:
     - toEndpoints: [{matchLabels: {k8s:io.kubernetes.pod.namespace: kube-system, k8s:k8s-app: kube-dns}}]
       toPorts: [{ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]}]
@@ -13,9 +13,9 @@ spec:
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
-metadata: {name: synelia-dev-csi-node-egress, namespace: synelia-dev-csi}
+metadata: {name: truenas-dev-csi-node-egress, namespace: truenas-dev-csi}
 spec:
-  endpointSelector: {matchLabels: {app: synelia-dev-csi-node}}
+  endpointSelector: {matchLabels: {app: truenas-dev-csi-node}}
   egress:
     - toEndpoints: [{matchLabels: {k8s:io.kubernetes.pod.namespace: kube-system, k8s:k8s-app: kube-dns}}]
       toPorts: [{ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]}]
