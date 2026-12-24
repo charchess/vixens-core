@@ -98,12 +98,7 @@ ports:
     exposedPort: 3483
     expose: true
     protocol: TCP
-  slimproto-udp: # MusicAssistant SlimProto UDP
-    port: 3483
-    exposedPort: 3483
-    expose: true
-    protocol: UDP
-  netbird-stun-udp: # NetBird STUN for external NAT traversal
+  nb-stun-udp: # NetBird STUN for external NAT traversal
     port: 3478
     exposedPort: 3478
     expose: true
