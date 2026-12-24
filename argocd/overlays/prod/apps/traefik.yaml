@@ -32,6 +32,11 @@ spec:
       targetRevision: prod-stable
       ref: values
   syncPolicy:
+    # Argo must select SSA before its client-side dry-run. The Traefik Service
+    # intentionally has both 3483/TCP and 3483/UDP, which legacy strategic
+    # merge cannot represent safely.
+    syncOptions:
+      - ServerSideApply=true
     automated:
       enabled: true
       prune: true
