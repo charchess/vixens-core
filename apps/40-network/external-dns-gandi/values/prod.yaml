@@ -61,6 +61,32 @@ txtOwnerId: prod-gandi-public
 policy: sync
 sources:
   - ingress
+  # NetBird API and Signal use Traefik IngressRoutes for h2c gRPC. This source
+  # publishes only explicitly selected public IngressRoutes.
+  - traefik-proxy
+extraDeploy:
+  - |
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      name: external-dns-gandi-traefik-proxy
+    rules:
+      - apiGroups: ["traefik.io"]
+        resources: ["ingressroutes", "ingressroutetcps", "ingressrouteudps"]
+        verbs: ["get", "list", "watch"]
+  - |
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: external-dns-gandi-traefik-proxy
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: external-dns-gandi-traefik-proxy
+    subjects:
+      - kind: ServiceAccount
+        name: external-dns-gandi
+        namespace: networking
 priorityClassName: vixens-high
 podLabels:
   vixens.io/sizing.external-dns: G-small
